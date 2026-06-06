@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: sans-serif; padding: 20px; background-color: #f4f7f6; }
+    .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+    input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+    button { width: 100%; padding: 15px; background-color: #28a745; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Registro Uber</h2>
+    <form id="registroForm">
+      <input type="date" name="fecha" required>
+      <input type="number" id="ingreso" name="ingreso" placeholder="Monto recibido ($)" required>
+      <input type="number" name="efectivo" placeholder="En efectivo ($)" required>
+      <input type="number" name="banco" placeholder="En cuenta bancaria ($)" required>
+      <input type="number" name="km" placeholder="KM recorridos" required>
+      <input type="text" name="nota" placeholder="Nota (opcional)">
+      <button type="submit">Guardar registro</button>
+    </form>
+  </div>
+
+  <script>
+    const url = "https://script.google.com/macros/s/AKfycbwlcfE9grrGnaIqRrW6UrjNMfe6afkuSE_meom7k2RrqTkTdE2EJ0gyWcWkTr_gz5lZAQ/exec";
+    
+    document.getElementById('registroForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Obtenemos el ingreso para calcular
+      const ingreso = parseFloat(document.getElementById('ingreso').value);
+      
+      // Creamos los datos calculados
+      const formData = new FormData(this);
+      formData.append('gasolina', ingreso * 0.32);
+      formData.append('imprevisto', ingreso * 0.03);
+      formData.append('comision', ingreso * 0.05);
+      formData.append('utilidad', ingreso * 0.60);
+
+      fetch(url, { method: 'POST', body: formData })
+        .then(() => alert('¡Registro guardado con éxito!'))
+        .catch(err => alert('Error: ' + err));
+    });
+  </script>
+</body>
+</html>
